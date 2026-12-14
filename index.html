@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie de photos interactive</title>
+  <style>
+body {
+  margin: 2%;
+  border: 2px solid black;
+  background-color: #b3b3b3;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+#image {
+  line-height: 650px;
+  width: 575px;
+  height: 650px;
+  border: 5px solid black;
+  margin: 0 auto 20px;
+  background-color: #8e68ff;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: #ffffff;
+  font-size: 150%;
+}
+
+.preview {
+  width: 10%;
+  margin-left: 17%;
+  border: 10px solid black;
+}
+
+img {
+  width: 95%;
+}
+</style>
+</head>
+<body>
+
+  <div id="image">Hover over an image below to display here.</div>
+
+  <img class="preview" alt="Une montagne au coucher du soleil"
+       src="https://picsum.photos/id/1018/600/400"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+
+  <img class="preview" alt="Une forêt brumeuse"
+       src="https://picsum.photos/id/1043/600/400"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+
+  <img class="preview" alt="Un lac calme"
+       src="https://picsum.photos/id/1015/600/400"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+
+  <script>
+function upDate(previewPic) {
+  // Vérifier que l'événement se déclenche
+  console.log("Événement survol déclenché");
+
+  // Afficher les infos de l'image survolée
+  console.log("alt : " + previewPic.alt);
+  console.log("src : " + previewPic.src);
+
+  var imageDiv = document.getElementById("image");
+
+  // Changer le texte de la div avec le alt de l'image
+  imageDiv.innerHTML = previewPic.alt;
+
+  // Changer l'image d'arrière-plan de la div avec la source de l'image
+  imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+}
+
+function unDo() {
+  console.log("Événement départ de la souris déclenché");
+
+  var imageDiv = document.getElementById("image");
+
+  // Remettre l'image d'arrière-plan d'origine
+  imageDiv.style.backgroundImage = "url('')";
+
+  // Remettre le texte d'origine
+  imageDiv.innerHTML = "Hover over an image below to display here.";
+}
+</script>
+</body>
+</html>
